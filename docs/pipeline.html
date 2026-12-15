@@ -1,0 +1,603 @@
+<title>随机漫步四平台流程</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="把《随机漫步的傻瓜》做成公众号、小红书、B站、抖音内容的制作流程图。页面用颜色区分四平台共用、图文线共用、同流程各做一份和平台独有的步骤，附各平台规格对比、去AI味规则表和改前改后示例、一期选题的四平台示例，以及口播、TTS、网页演示、录屏剪辑的视频流程对照。类似内容生产流水线、多平台分发 SOP。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  /* 布局：单栏文档；流程图和宽表各自在容器内横向滚动，正文不超过约 40 字宽 */
+  :root {
+    --bg: #f5f7f6;
+    --surface: #ffffff;
+    --fg: #1b2320;
+    --muted: #5a6661;
+    --rule: #dde3e0;
+    --edge: #85918c;
+    --accent: #2c7a68;
+    --all-bg: #1e3b35;
+    --all-fg: #eef5f2;
+    --line-bg: #d6ebe4;
+    --line-stroke: #2c7a68;
+    --twice: #b4602b;
+    --own: #1b2320;
+    --prep-bg: #edf1ef;
+    --font-display: "Noto Serif SC", "Songti SC", "STSong", serif;
+    --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111715;
+      --surface: #19201e;
+      --fg: #e5ece9;
+      --muted: #9aa7a1;
+      --rule: #2a3330;
+      --edge: #6f7c77;
+      --accent: #6cc2ac;
+      --all-bg: #cfe5dd;
+      --all-fg: #10201c;
+      --line-bg: #1d3a33;
+      --line-stroke: #6cc2ac;
+      --twice: #e3a173;
+      --own: #e5ece9;
+      --prep-bg: #151c1a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111715;
+    --surface: #19201e;
+    --fg: #e5ece9;
+    --muted: #9aa7a1;
+    --rule: #2a3330;
+    --edge: #6f7c77;
+    --accent: #6cc2ac;
+    --all-bg: #cfe5dd;
+    --all-fg: #10201c;
+    --line-bg: #1d3a33;
+    --line-stroke: #6cc2ac;
+    --twice: #e3a173;
+    --own: #e5ece9;
+    --prep-bg: #151c1a;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 40px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+  }
+  p { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.25;
+    margin: 0;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.35;
+    margin: 0 0 16px;
+  }
+  h3 { font-size: 16px; line-height: 1.4; margin: 0; }
+  .eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .lede { max-width: 40em; margin-top: 16px; }
+  .note { max-width: 44em; color: var(--muted); font-size: 14.5px; }
+  section > .note { margin-top: 12px; }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--prep-bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0 5px;
+  }
+
+  /* 共用程度 = 图例 */
+  .levels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .level {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+  .level p { grid-column: 2; font-size: 14.5px; color: var(--muted); }
+  .sw { width: 30px; height: 20px; border-radius: 4px; margin-top: 3px; box-sizing: border-box; }
+  .sw-all { background: var(--all-bg); }
+  .sw-line { background: var(--line-bg); border: 1.5px solid var(--line-stroke); }
+  .sw-twice { background: var(--surface); border: 1.5px dashed var(--twice); }
+  .sw-own { background: var(--surface); border: 1.5px solid var(--own); }
+
+  /* 流程图 */
+  figure { margin: 0; }
+  .scroll {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .scroll:focus-visible, .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .fc { display: block; width: 100%; min-width: 760px; height: auto; color: var(--edge); }
+  .fc .edge { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+  .fc .node rect { stroke-width: 1.5; }
+  .fc .n-all rect { fill: var(--all-bg); stroke: var(--all-bg); }
+  .fc .n-line rect { fill: var(--line-bg); stroke: var(--line-stroke); }
+  .fc .n-twice rect { fill: var(--surface); stroke: var(--twice); stroke-dasharray: 5 4; }
+  .fc .n-own rect { fill: var(--surface); stroke: var(--own); }
+  .fc .n-prep rect { fill: var(--surface); stroke: var(--edge); stroke-width: 1; }
+  .fc .band { fill: var(--prep-bg); stroke: var(--edge); stroke-width: 1; stroke-dasharray: 6 5; }
+  .fc text { fill: var(--fg); font-family: var(--font-body); }
+  .fc .t-title { font-size: 15px; font-weight: 700; }
+  .fc .t-sub { font-size: 12px; fill: var(--muted); }
+  .fc .n-all .t-title, .fc .n-all .t-sub { fill: var(--all-fg); }
+  .fc .n-all .t-sub { opacity: 0.85; }
+  .fc .t-col { font-size: 15px; font-weight: 700; }
+  .fc .t-label { font-size: 12.5px; font-weight: 700; fill: var(--accent); }
+  .fc .t-note { font-size: 12px; fill: var(--muted); }
+  .fc .t-eq { font-size: 17px; font-weight: 700; fill: var(--twice); }
+  figcaption { font-size: 14.5px; color: var(--muted); margin-top: 12px; max-width: 46em; }
+
+  /* 一次性准备 */
+  .prep { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .prep li {
+    display: grid;
+    grid-template-columns: 9em minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .prep li:last-child { border-bottom: 1px solid var(--rule); }
+  .prep b { font-weight: 700; }
+  .done { color: var(--accent); font-weight: 700; }
+
+  /* 表格 */
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 14.5px; line-height: 1.65; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 12px; border-bottom: 1px solid var(--rule); }
+  th { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; border-bottom-color: var(--edge); }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+  .ratio { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  /* 一期示例 */
+  .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ex {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ex header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 10px; }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 0 9px;
+    white-space: nowrap;
+  }
+  .hook { font-family: var(--font-display); font-size: 17px; line-height: 1.5; }
+  .lbl { font-size: 12.5px; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+  .ex ol, .ex ul { margin: 0; padding-left: 1.3em; font-size: 14.5px; line-height: 1.7; }
+  .ex p { font-size: 14.5px; }
+  .tl { list-style: none; padding-left: 0 !important; display: flex; flex-direction: column; gap: 4px; }
+  .tl li { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 10px; }
+  .t { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--accent); padding-top: 2px; }
+
+  /* 顺序与分工 */
+  .order { margin: 0; padding-left: 1.4em; max-width: 44em; }
+  .tips { margin: 14px 0 0; padding-left: 1.3em; max-width: 44em; }
+  .tips li + li { margin-top: 6px; }
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .split > div { min-width: 0; border-top: 2px solid var(--fg); padding-top: 12px; }
+  .split ul { margin: 8px 0 0; padding-left: 1.3em; font-size: 15px; }
+  .foot { font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; max-width: 52em; }
+
+  /* 去AI味 */
+  .steps { margin: 18px 0 0; padding-left: 1.4em; max-width: 44em; display: flex; flex-direction: column; gap: 8px; }
+  .sub-h { margin: 28px 0 12px; }
+  .ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ba-item {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ba-item p { font-size: 15px; }
+  .ai { text-decoration: underline wavy var(--twice); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+  @media (max-width: 680px) {
+    .levels, .examples, .split, .ba { grid-template-columns: minmax(0, 1fr); }
+    .prep li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+</style>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">《随机漫步的傻瓜》投资向内容 · 制作流程</p>
+    <h1>一份母稿，分四个平台</h1>
+    <p class="lede">四个平台的前半程共用：选题、母稿、核查、可视化组件都只做一次。之后分成两条线。图文线（公众号、小红书）共用一批从网页截出的静态图；视频线（B站、抖音）没有共用产出，但用同一套工具各做一遍。最后四个平台一起复盘，结果带进下一期。</p>
+  </header>
+
+  <section aria-labelledby="h-levels">
+    <h2 id="h-levels">哪些一致，哪些各做</h2>
+    <div class="levels">
+      <div class="level"><span class="sw sw-all"></span><h3>四平台共用</h3><p>做一次，四处用：选题卡、母稿、核查与合规、可视化网页组件、发布后复盘。</p></div>
+      <div class="level"><span class="sw sw-line"></span><h3>线内共用</h3><p>做一次，同一条线的两个平台用：图文线的静态图，公众号当配图，小红书当卡片底图。</p></div>
+      <div class="level"><span class="sw sw-twice"></span><h3>同流程，各做一份</h3><p>工具和步骤一样，内容或画幅不同：去AI味、口播或 TTS、网页演示、录屏合成、标题与封面。</p></div>
+      <div class="level"><span class="sw sw-own"></span><h3>平台独有</h3><p>正文和逐字稿本身、排版与卡片设计，以及各平台的规格：字数、画幅、时长、章节、话题。</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-flow">
+    <h2 id="h-flow">每一期的流程</h2>
+    <figure>
+      <div class="scroll" tabindex="0">
+        <svg class="fc" viewBox="0 0 1000 1168" role="img" aria-label="流程图：整个系列先做一次准备，包括去AI味规则表；每一期先经过四平台共用的选题卡、母稿、核查与合规、可视化组件，然后分为图文线和视频线。图文线先共用导出静态图，再分公众号和小红书；视频线由B站和抖音用同一套流程各做一遍。四个平台写完文字稿后都先去AI味，再排版或录音。最后汇入发布与复盘，结果回到下一期选题。">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <!-- 一次性准备 -->
+          <rect class="band" x="20" y="12" width="960" height="100" rx="8"/>
+          <text class="t-label" x="36" y="34">整个系列只做一次</text>
+          <g class="node n-prep"><rect x="36" y="46" width="146" height="52" rx="6"/><text class="t-title" x="109" y="67" text-anchor="middle">素材库</text><text class="t-sub" x="109" y="86" text-anchor="middle">已完成</text></g>
+          <g class="node n-prep"><rect x="190" y="46" width="146" height="52" rx="6"/><text class="t-title" x="263" y="67" text-anchor="middle">系列规划</text><text class="t-sub" x="263" y="86" text-anchor="middle">10 期草案已有</text></g>
+          <g class="node n-prep"><rect x="344" y="46" width="146" height="52" rx="6"/><text class="t-title" x="417" y="67" text-anchor="middle">视觉系统</text><text class="t-sub" x="417" y="86" text-anchor="middle">配色 · 字体 · 封面</text></g>
+          <g class="node n-prep"><rect x="498" y="46" width="146" height="52" rx="6"/><text class="t-title" x="571" y="67" text-anchor="middle">网页播放器模板</text><text class="t-sub" x="571" y="86" text-anchor="middle">SRT 驱动 · 三种画幅</text></g>
+          <g class="node n-prep"><rect x="652" y="46" width="146" height="52" rx="6"/><text class="t-title" x="725" y="67" text-anchor="middle">声音与合规模板</text><text class="t-sub" x="725" y="86" text-anchor="middle">音色 · 免责声明</text></g>
+          <g class="node n-prep"><rect x="806" y="46" width="146" height="52" rx="6"/><text class="t-title" x="879" y="67" text-anchor="middle">去AI味规则表</text><text class="t-sub" x="879" y="86" text-anchor="middle">套话 · 句式 · 口吻</text></g>
+
+          <!-- 共用主干 -->
+          <path class="edge" d="M500,112 V138" marker-end="url(#ah)"/>
+          <g class="node n-all"><rect x="350" y="140" width="300" height="56" rx="6"/><text class="t-title" x="500" y="164" text-anchor="middle">选题卡</text><text class="t-sub" x="500" y="184" text-anchor="middle">从选题汇总挑 1 个</text></g>
+          <path class="edge" d="M500,196 V218" marker-end="url(#ah)"/>
+          <g class="node n-all"><rect x="350" y="220" width="300" height="56" rx="6"/><text class="t-title" x="500" y="244" text-anchor="middle">母稿</text><text class="t-sub" x="500" y="264" text-anchor="middle">论点 · 故事 · 数据 · 出处 · 钩子</text></g>
+          <path class="edge" d="M500,276 V298" marker-end="url(#ah)"/>
+          <g class="node n-all"><rect x="350" y="300" width="300" height="56" rx="6"/><text class="t-title" x="500" y="324" text-anchor="middle">核查与合规</text><text class="t-sub" x="500" y="344" text-anchor="middle">回原文核数字 · 短引用 · 免责声明</text></g>
+          <path class="edge" d="M500,356 V378" marker-end="url(#ah)"/>
+          <g class="node n-all"><rect x="350" y="380" width="300" height="56" rx="6"/><text class="t-title" x="500" y="404" text-anchor="middle">可视化组件（网页）</text><text class="t-sub" x="500" y="424" text-anchor="middle">16:9 · 9:16 · 3:4 三种画幅</text></g>
+
+          <!-- 分线 -->
+          <path class="edge" d="M500,436 V460 M250,460 H750"/>
+          <text class="t-label" x="260" y="481">图文线</text>
+          <text class="t-label" x="760" y="481">视频线</text>
+          <path class="edge" d="M250,460 V488" marker-end="url(#ah)"/>
+          <g class="node n-line"><rect x="100" y="490" width="300" height="56" rx="6"/><text class="t-title" x="250" y="514" text-anchor="middle">导出静态图</text><text class="t-sub" x="250" y="534" text-anchor="middle">网页 ?step=N 定格后截图</text></g>
+          <path class="edge" d="M250,546 V570 M130,570 H370"/>
+          <path class="edge" d="M130,570 V602" marker-end="url(#ah)"/>
+          <path class="edge" d="M370,570 V602" marker-end="url(#ah)"/>
+
+          <path class="edge" d="M750,460 V570 M630,570 H870"/>
+          <text class="t-note" x="764" y="508">视频线没有共用产出：</text>
+          <text class="t-note" x="764" y="526">同一套工具，按两份稿各跑一遍</text>
+          <path class="edge" d="M630,570 V602" marker-end="url(#ah)"/>
+          <path class="edge" d="M870,570 V602" marker-end="url(#ah)"/>
+
+          <!-- 栏头 -->
+          <text class="t-col" x="130" y="622" text-anchor="middle">公众号 · 长文</text>
+          <text class="t-col" x="370" y="622" text-anchor="middle">小红书 · 图文卡片</text>
+          <text class="t-col" x="630" y="622" text-anchor="middle">B站 · 横屏 8–15 分</text>
+          <text class="t-col" x="870" y="622" text-anchor="middle">抖音 · 竖屏 60–90 秒</text>
+          <path class="edge" d="M130,628 V644" marker-end="url(#ah)"/>
+          <path class="edge" d="M370,628 V644" marker-end="url(#ah)"/>
+          <path class="edge" d="M630,628 V644" marker-end="url(#ah)"/>
+          <path class="edge" d="M870,628 V644" marker-end="url(#ah)"/>
+
+          <!-- 公众号 -->
+          <g class="node n-own"><rect x="25" y="646" width="210" height="52" rx="6"/><text class="t-title" x="130" y="667" text-anchor="middle">长文 3000–5000 字</text><text class="t-sub" x="130" y="685" text-anchor="middle">从母稿扩写，补全论证</text></g>
+          <path class="edge" d="M130,698 V712" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="25" y="714" width="210" height="52" rx="6"/><text class="t-title" x="130" y="735" text-anchor="middle">去AI味</text><text class="t-sub" x="130" y="753" text-anchor="middle">按规则表改 · 复核数字</text></g>
+          <path class="edge" d="M130,766 V780" marker-end="url(#ah)"/>
+          <g class="node n-own"><rect x="25" y="782" width="210" height="52" rx="6"/><text class="t-title" x="130" y="803" text-anchor="middle">配图与排版</text><text class="t-sub" x="130" y="821" text-anchor="middle">截图 + 金句卡</text></g>
+          <path class="edge" d="M130,834 V848" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="25" y="850" width="210" height="52" rx="6"/><text class="t-title" x="130" y="871" text-anchor="middle">标题与封面</text><text class="t-sub" x="130" y="889" text-anchor="middle">2.35:1 主图 + 1:1</text></g>
+
+          <!-- 小红书 -->
+          <g class="node n-own"><rect x="265" y="646" width="210" height="52" rx="6"/><text class="t-title" x="370" y="667" text-anchor="middle">卡片文案</text><text class="t-sub" x="370" y="685" text-anchor="middle">每页一个点 · 6–9 张</text></g>
+          <path class="edge" d="M370,698 V712" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="265" y="714" width="210" height="52" rx="6"/><text class="t-title" x="370" y="735" text-anchor="middle">去AI味</text><text class="t-sub" x="370" y="753" text-anchor="middle">改成口语 · 复核数字</text></g>
+          <path class="edge" d="M370,766 V780" marker-end="url(#ah)"/>
+          <g class="node n-own"><rect x="265" y="782" width="210" height="52" rx="6"/><text class="t-title" x="370" y="803" text-anchor="middle">3:4 卡片设计</text><text class="t-sub" x="370" y="821" text-anchor="middle">第一页就给结论</text></g>
+          <path class="edge" d="M370,834 V848" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="265" y="850" width="210" height="52" rx="6"/><text class="t-title" x="370" y="871" text-anchor="middle">标题与封面</text><text class="t-sub" x="370" y="889" text-anchor="middle">标题 ≤20 字 · 话题</text></g>
+          <text class="t-eq" x="250" y="746" text-anchor="middle">=</text>
+          <text class="t-eq" x="250" y="882" text-anchor="middle">=</text>
+
+          <!-- B站 -->
+          <g class="node n-own"><rect x="525" y="646" width="210" height="52" rx="6"/><text class="t-title" x="630" y="667" text-anchor="middle">逐字稿（长）</text><text class="t-sub" x="630" y="685" text-anchor="middle">8–15 分钟 · 分章节</text></g>
+          <path class="edge" d="M630,698 V712" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="525" y="714" width="210" height="52" rx="6"/><text class="t-title" x="630" y="735" text-anchor="middle">去AI味</text><text class="t-sub" x="630" y="753" text-anchor="middle">念一遍 · 录音前定稿</text></g>
+          <path class="edge" d="M630,766 V780" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="525" y="782" width="210" height="52" rx="6"/><text class="t-title" x="630" y="803" text-anchor="middle">口播或 TTS</text><text class="t-sub" x="630" y="821" text-anchor="middle">导出 mp3 + SRT</text></g>
+          <path class="edge" d="M630,834 V848" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="525" y="850" width="210" height="52" rx="6"/><text class="t-title" x="630" y="871" text-anchor="middle">16:9 网页演示</text><text class="t-sub" x="630" y="889" text-anchor="middle">SRT 驱动 · ?auto=1</text></g>
+          <path class="edge" d="M630,902 V916" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="525" y="918" width="210" height="52" rx="6"/><text class="t-title" x="630" y="939" text-anchor="middle">录屏 + 剪映合成</text><text class="t-sub" x="630" y="957" text-anchor="middle">人物小窗 · 字幕</text></g>
+          <path class="edge" d="M630,970 V984" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="525" y="986" width="210" height="52" rx="6"/><text class="t-title" x="630" y="1007" text-anchor="middle">标题与封面</text><text class="t-sub" x="630" y="1025" text-anchor="middle">分段章节 · 简介放出处</text></g>
+
+          <!-- 抖音 -->
+          <g class="node n-own"><rect x="765" y="646" width="210" height="52" rx="6"/><text class="t-title" x="870" y="667" text-anchor="middle">逐字稿（短）</text><text class="t-sub" x="870" y="685" text-anchor="middle">60–90 秒 · 前 3 秒钩子</text></g>
+          <path class="edge" d="M870,698 V712" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="765" y="714" width="210" height="52" rx="6"/><text class="t-title" x="870" y="735" text-anchor="middle">去AI味</text><text class="t-sub" x="870" y="753" text-anchor="middle">念一遍 · 录音前定稿</text></g>
+          <path class="edge" d="M870,766 V780" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="765" y="782" width="210" height="52" rx="6"/><text class="t-title" x="870" y="803" text-anchor="middle">口播或 TTS</text><text class="t-sub" x="870" y="821" text-anchor="middle">导出 mp3 + SRT</text></g>
+          <path class="edge" d="M870,834 V848" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="765" y="850" width="210" height="52" rx="6"/><text class="t-title" x="870" y="871" text-anchor="middle">9:16 网页演示</text><text class="t-sub" x="870" y="889" text-anchor="middle">大字号 · 内容放中上部</text></g>
+          <path class="edge" d="M870,902 V916" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="765" y="918" width="210" height="52" rx="6"/><text class="t-title" x="870" y="939" text-anchor="middle">录屏 + 剪映合成</text><text class="t-sub" x="870" y="957" text-anchor="middle">大字幕 · 人物避开遮挡区</text></g>
+          <path class="edge" d="M870,970 V984" marker-end="url(#ah)"/>
+          <g class="node n-twice"><rect x="765" y="986" width="210" height="52" rx="6"/><text class="t-title" x="870" y="1007" text-anchor="middle">标题与封面</text><text class="t-sub" x="870" y="1025" text-anchor="middle">话题 · 结尾抛问题</text></g>
+          <text class="t-eq" x="750" y="746" text-anchor="middle">=</text>
+          <text class="t-eq" x="750" y="814" text-anchor="middle">=</text>
+          <text class="t-eq" x="750" y="882" text-anchor="middle">=</text>
+          <text class="t-eq" x="750" y="950" text-anchor="middle">=</text>
+          <text class="t-eq" x="750" y="1018" text-anchor="middle">=</text>
+
+          <!-- 汇合与复盘 -->
+          <path class="edge" d="M130,902 V1068 M370,902 V1068 M630,1038 V1068 M870,1038 V1068 M130,1068 H870"/>
+          <path class="edge" d="M500,1068 V1090" marker-end="url(#ah)"/>
+          <g class="node n-all"><rect x="350" y="1092" width="300" height="56" rx="6"/><text class="t-title" x="500" y="1116" text-anchor="middle">发布与复盘</text><text class="t-sub" x="500" y="1136" text-anchor="middle">收藏 · 完播 · 评论</text></g>
+          <path class="edge" d="M350,1120 H12 V168 H348" marker-end="url(#ah)"/>
+          <text class="t-note" x="190" y="1112" text-anchor="middle">复盘结果带进下一期选题</text>
+        </svg>
+      </div>
+      <figcaption>每一期按这张图走一遍。深色是四平台共用，浅绿是图文线共用，虚线框是同一套做法在两个平台各做一份（“=”连起做法相同的两步），实线框是平台独有。手机上可以左右滑动查看。</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="h-prep">
+    <h2 id="h-prep">整个系列只做一次</h2>
+    <ul class="prep">
+      <li><b>素材库</b><span><span class="done">已完成</span>：18 份逐章笔记、选题汇总、图表补充。</span></li>
+      <li><b>系列规划</b><span>已有 10 期草案。还要定一件事：四个平台同一天发，还是错开发（例如公众号先发，视频晚几天）。</span></li>
+      <li><b>视觉系统</b><span>一套配色和字体，四个封面模板：公众号 <span class="ratio">2.35:1</span>、小红书 <span class="ratio">3:4</span>、B站 <span class="ratio">16:9</span>、抖音 <span class="ratio">9:16</span>。</span></li>
+      <li><b>网页播放器模板</b><span>固定舞台尺寸（<span class="ratio">16:9 / 9:16 / 3:4</span>），读取 SRT 驱动翻页和动画；<code>?auto=1</code> 自动播放；<code>?step=N</code> 定格到某一步，给图文截图；开头放一帧同步标记，剪辑时用来对齐音频。</span></li>
+      <li><b>声音与合规模板</b><span>选定 TTS 音色或录音环境，统一语速。文末和片尾固定一句“读书分享，不构成投资建议”，书籍出处写法也固定下来。</span></li>
+      <li><b>去AI味规则表</b><span>列出要删的套话和句式，以及每个平台的口吻要求（初稿见下一节）。写成提示词，AI 改稿时直接带上；以后发现新的 AI 味就补进去。</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-spec">
+    <h2 id="h-spec">四个平台的差别</h2>
+    <div class="table-wrap" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>平台</th><th>形式与画幅</th><th>篇幅</th><th>从母稿取什么</th><th>平台独有的工作</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>公众号</td><td>长文，横图配图</td><td>3000–5000 字</td><td>几乎全部：故事、机制、数据、读者能做什么、出处</td><td>排版、摘要、<span class="ratio">2.35:1</span> 封面和 <span class="ratio">1:1</span> 分享图</td></tr>
+          <tr><td>小红书</td><td>图文卡片 <span class="ratio">3:4</span></td><td>6–9 张卡片 + 几百字正文</td><td>结论 + 3 到 5 个要点</td><td>封面大字、标题 ≤20 字、话题标签、口语化正文</td></tr>
+          <tr><td>B站</td><td>横屏 <span class="ratio">16:9</span></td><td>8–15 分钟</td><td>一个选题讲完整，可以讲推导和模拟过程</td><td>分段章节、简介放出处、人物小窗放右下角</td></tr>
+          <tr><td>抖音</td><td>竖屏 <span class="ratio">9:16</span></td><td>60–90 秒</td><td>一个钩子 + 一个数字 + 一个反转</td><td>前 3 秒钩子、大字幕、避开右侧按钮和底部文案区、结尾抛问题</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-deai">
+    <h2 id="h-deai">去AI味</h2>
+    <p class="note">所有对外发布的文字写完都要过一遍：公众号正文、小红书卡片和正文、两份逐字稿、标题和封面文案。母稿是内部材料，不用改。规则表整个系列共用，各平台只换口吻。</p>
+
+    <ol class="steps">
+      <li><b>AI 按规则表先改一遍。</b>把规则表当提示词：删套话，拆长句，把抽象判断换成书里的数字和人物。</li>
+      <li><b>人工通读，加进自己的东西。</b>写自己的经历、看法和疑问。AI 写的“我”也带 AI 味，这部分要自己写。</li>
+      <li><b>视频稿大声念一遍。</b>念着拗口就改。一定要在录音或生成 TTS 之前定稿，录完再改就得重录。</li>
+      <li><b>复核数字和引用。</b>改写时容易把“313 个”写成“三百多个”，把原话改成转述，改完要对照母稿再核一遍。</li>
+    </ol>
+
+    <h3 class="sub-h">规则表初稿</h3>
+    <div class="table-wrap" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>AI 味</th><th>例子</th><th>改法</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>万能开头和结尾</td><td>“在当今信息爆炸的时代”“总而言之”“希望对你有所启发”</td><td>删掉，第一句直接给事实或问题</td></tr>
+          <tr><td>空洞的大词</td><td>“底层逻辑”“认知升级”“至关重要”“值得注意的是”“深度解析”</td><td>换成具体内容：哪一章、哪个数字、谁做了什么</td></tr>
+          <tr><td>固定句式</td><td>“不是……而是……”“不仅……更是……”，三个排比一组</td><td>一篇最多用一次，其余直说</td></tr>
+          <tr><td>自问自答、冒号揭晓</td><td>“为什么会这样？原因很简单：”“答案是：”</td><td>直接说原因</td></tr>
+          <tr><td>段尾升华</td><td>“这或许就是投资的真谛”</td><td>删掉，事实讲完就停</td></tr>
+          <tr><td>过分整齐</td><td>句子一样长，每节都是三点，每条都同一结构</td><td>长短句混用，要点按内容决定几条</td></tr>
+          <tr><td>小红书模板腔</td><td>每行开头一个 emoji，“姐妹们”“干货满满”</td><td>emoji 只放在需要提示的地方，用自己平时说话的方式写</td></tr>
+          <tr><td>来源模糊</td><td>“研究表明”“有数据显示”</td><td>写清来源：塔勒布在第九章算过；推荐序作者引用的莫博辛研究</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h">改前改后</h3>
+    <div class="ba">
+      <div class="ba-item">
+        <span class="lbl">AI 初稿</span>
+        <p><span class="ai">在当今信息爆炸的时代</span>，投资者往往容易被表面的业绩所迷惑。<span class="ai">值得注意的是</span>，基金经理的优秀业绩<span class="ai">不仅仅取决于</span>个人能力，<span class="ai">更是</span>运气与时代的共同产物。<span class="ai">让我们一起深入探讨这背后的底层逻辑。</span></p>
+      </div>
+      <div class="ba-item">
+        <span class="lbl">改后</span>
+        <p>假设有 1 万个基金经理，没有一个会选股，每年就是抛硬币：一半人赚钱，一半人亏钱，亏了的第二年就走人。5 年后，还剩 313 个。这 313 个人，每个都有连续 5 年盈利的记录。塔勒布在第九章算的就是这笔账。</p>
+      </div>
+    </div>
+    <p class="note">波浪线标出的是规则表里的问题。改后的版本删掉了套话，换成了书里的实验和数字。</p>
+
+    <h3 class="sub-h">各平台的口吻</h3>
+    <ul class="tips">
+      <li><b>公众号</b>：可以偏书面，但段落要短，手机上一屏能读完一段。</li>
+      <li><b>小红书</b>：像跟朋友讲事，一张卡只说一件事。</li>
+      <li><b>B站</b>：像讲课，可以停下来推一遍算式，也可以自嘲。</li>
+      <li><b>抖音</b>：一句只说一个信息，一口气能念完。</li>
+    </ul>
+    <p class="note">AI 检测工具的结果不稳定，只作参考。不要为了压低检测分数，把文章改得更难读。</p>
+  </section>
+
+  <section aria-labelledby="h-ex">
+    <h2 id="h-ex">以一期为例：一万个抛硬币的基金经理</h2>
+    <div class="examples">
+      <article class="ex">
+        <header><h3>公众号</h3><span class="chip">长文</span></header>
+        <p class="hook">1 万个只会抛硬币的基金经理，5 年后有 313 个“股神”</p>
+        <span class="lbl">结构</span>
+        <ol>
+          <li>开头提问：你买的明星基金连续 5 年跑赢，能说明什么？</li>
+          <li>思想实验：每人每年一半概率赚、一半概率亏，亏一年就出局。10000 → 5000 → 2500 → 1250 → 625 → 313。</li>
+          <li>更狠的版本：全员能力为负（赚钱概率 45%），5 年后仍剩 184 人。</li>
+          <li>寄信骗局：给 1 万人寄信猜涨跌，只给猜对的人继续寄。</li>
+          <li>读者能做的：先问这批人一共有多少；问他怎么做的，不只看赚了多少；对主动上门推销的产品更严格。</li>
+          <li>出处（第九章）和免责声明。</li>
+        </ol>
+        <p>配图：方阵淘汰图 5 张，用 <code>?step=1</code> 到 <code>?step=5</code> 截图。</p>
+      </article>
+
+      <article class="ex">
+        <header><h3>小红书</h3><span class="chip">7 张卡片</span></header>
+        <p class="hook">封面大字：连赚 5 年的基金经理，可能全靠运气</p>
+        <span class="lbl">卡片</span>
+        <ol>
+          <li>封面</li>
+          <li>实验规则</li>
+          <li>每年减半，剩下 313 人</li>
+          <li>全员能力为负，也剩 184 人</li>
+          <li>寄信骗局</li>
+          <li>三个自检问题</li>
+          <li>出处 + 不构成投资建议</li>
+        </ol>
+        <p>标题：明星基金经理，可能只是幸存者（14 字）</p>
+      </article>
+
+      <article class="ex">
+        <header><h3>B站</h3><span class="chip">16:9 · 约 12 分钟</span></header>
+        <span class="lbl">分段章节</span>
+        <ol>
+          <li>开场：一个“股神”是怎么诞生的</li>
+          <li>抛硬币实验，用动画跑一遍</li>
+          <li>能力为负的版本</li>
+          <li>明星数量取决于入行人数</li>
+          <li>寄信骗局</li>
+          <li>主动推销的基金经理</li>
+          <li>三个自检问题</li>
+        </ol>
+        <p>画面用同一套方阵组件。B站版可以停下来讲概率怎么算：0.5 的 5 次方是 3.125%，乘以 10000 约等于 313。</p>
+      </article>
+
+      <article class="ex">
+        <header><h3>抖音</h3><span class="chip">9:16 · 约 75 秒</span></header>
+        <span class="lbl">逐秒安排</span>
+        <ul class="tl">
+          <li><span class="t">0–3 秒</span><span>“1 万个只会抛硬币的人，5 年后有 313 个股神。”</span></li>
+          <li><span class="t">3–20 秒</span><span>规则：每年一半人出局，方阵开始变灰。</span></li>
+          <li><span class="t">20–45 秒</span><span>数字一路减半，10000 到 313。</span></li>
+          <li><span class="t">45–65 秒</span><span>反转：就算所有人能力都是负的，也剩 184 个。</span></li>
+          <li><span class="t">65–75 秒</span><span>结尾问题：“你买的基金经理，是哪一种？”</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-ref">
+    <h2 id="h-ref">你参考的视频做法放在哪一步</h2>
+    <div class="table-wrap" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>参考做法</th><th>对应流程图里的步骤</th><th>补充</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>逐字稿（大模型生成）</td><td>B站、抖音的“逐字稿”</td><td>从母稿改写，两个平台各一份。写稿和写网页用哪个模型都行，流程不变。句子写短，方便断字幕。生成后先去AI味、念一遍，再交给 TTS。</td></tr>
+          <tr><td>TTS 音频（MiniMax）</td><td>“口播或 TTS”</td><td>改稿后能直接重新生成，适合反复修改。整个系列统一一个音色和语速。</td></tr>
+          <tr><td>剪映录口播，导出 mp3 和 SRT</td><td>“口播或 TTS”</td><td>真人声音更有信任感。走 TTS 时，也可以把 mp3 导入剪映识别字幕，再导出 SRT。</td></tr>
+          <tr><td>音频驱动网页 PPT</td><td>“16:9 / 9:16 网页演示”</td><td>网页按 SRT 的时间点切换画面和动画。同一套组件，B站用横屏舞台，抖音用竖屏舞台，不要把横屏直接裁成竖屏。</td></tr>
+          <tr><td>garden-skill、taste skills</td><td>一次性准备的“网页播放器模板”，以及“网页演示”</td><td>公开资料里没找到这两个同名 skill，可能是那位博主自己写的。作用分别对应“生成演示网页”和“审美打磨”。</td></tr>
+          <tr><td>打磨前端</td><td>“网页演示”</td><td>竖屏字号要比横屏大一档以上。抖音右侧有按钮、底部有标题文案，重要内容放在中上部。</td></tr>
+          <tr><td>macOS 录屏，URL 加 <code>?auto=1</code></td><td>“录屏 + 剪映合成”</td><td>macOS 自带录屏一般录不到网页里的声音。建议录无声画面，在剪映里用开头的同步帧对齐原 mp3。Retina 屏录出来是 2 倍像素，竖屏舞台缩放到屏幕高度录制，也能接近 1080×1920。</td></tr>
+          <tr><td>人物画中画（蒙版）</td><td>“录屏 + 剪映合成”</td><td>人物单独录一条轨道。B站放右下角；抖音避开右侧按钮列和底部文案区，可以放在画面上方。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-order">
+    <h2 id="h-order">每期推荐顺序</h2>
+    <ol class="order">
+      <li>母稿和核查</li>
+      <li>网页组件（横屏、竖屏、3:4 三版）</li>
+      <li>公众号长文</li>
+      <li>B站逐字稿和成片</li>
+      <li>抖音逐字稿和成片</li>
+      <li>小红书卡片</li>
+    </ol>
+    <p class="note">公众号最先写：长文要求论证完整，写顺以后，另外三份都是在它的基础上删减或改成口语。小红书放最后，因为卡片底图直接用前面截好的静态图。</p>
+    <ul class="tips">
+      <li>每份文字稿写完先去AI味，再排版或录音。视频稿最省事的做法是去AI味和念稿一起做。</li>
+      <li>抖音可以从 B站稿里切：挑最强的一段（通常是开头钩子加一个数字），重写成 60–90 秒，再重新做竖屏画面。横屏画面加黑边直接发，画面会很小，不建议。</li>
+      <li>小红书卡片可以从公众号的小标题来：每个小标题提炼成一张卡。</li>
+      <li>图文的配图不另外画，全部从网页组件定格截图。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-who">
+    <h2 id="h-who">哪些步骤可以交给 AI</h2>
+    <div class="split">
+      <div>
+        <h3>可以交给 AI</h3>
+        <ul>
+          <li>选题卡和母稿</li>
+          <li>回原文核对数字和引用</li>
+          <li>公众号长文、小红书卡片文案</li>
+          <li>B站、抖音两份逐字稿</li>
+          <li>按规则表做第一遍去AI味</li>
+          <li>网页组件和播放器模板</li>
+          <li>写脚本批量截图，导出静态图</li>
+          <li>标题和封面文案的备选</li>
+        </ul>
+      </div>
+      <div>
+        <h3>需要人来做</h3>
+        <ul>
+          <li>最后一遍去AI味：通读、念稿，写进自己的经历和看法</li>
+          <li>录口播，或选定 TTS 音色后生成音频</li>
+          <li>录屏、剪映合成、人物画中画</li>
+          <li>封面和成片的最终确认</li>
+          <li>各平台上传发布</li>
+          <li>看数据，决定下一期</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">平台规格（字数、标题长度、画幅、时长）按常见做法给出，发布前以各平台当前规则为准。书中内容保持短引用并注明出处；推荐序内容注明作者刘建位，不当作塔勒布原话。</p>
+</main>

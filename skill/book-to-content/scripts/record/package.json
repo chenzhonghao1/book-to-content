@@ -1,0 +1,9 @@
+{
+  "name": "book-to-content-record",
+  "private": true,
+  "type": "module",
+  "description": "无头浏览器录制 web-video-presentation 的 ?auto=1 自动播放",
+  "dependencies": {
+    "playwright-core": "1.49.1"
+  }
+}

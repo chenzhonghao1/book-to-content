@@ -1,0 +1,28 @@
+MIT License
+
+Copyright (c) 2026 chenzhonghao1
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+本仓库的许可只覆盖本仓库自己写的工作流文档、模板和脚本。
+
+- examples/ 下的示例内容是对《随机漫步的傻瓜》（纳西姆·尼古拉斯·塔勒布著）的读书笔记与评论，只含短引文，原书版权归原作者和出版方。仓库不包含原书全文或 PDF。
+- install.sh 安装的关联 skill（garden-skills、baoyu-skills、Humanizer-zh）各有自己的许可证（均为 MIT），以各仓库为准。

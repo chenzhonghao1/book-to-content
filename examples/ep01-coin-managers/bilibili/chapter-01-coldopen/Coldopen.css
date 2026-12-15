@@ -1,0 +1,485 @@
+/* ─────────────────────────────────────────────────────────────────────
+ * 第 1 章 coldopen —— 类前缀 .co-
+ * 颜色、字体全部走主题 token。A 股习惯红涨，所以"赚"用 --accent（报头红）。
+ * ───────────────────────────────────────────────────────────────────── */
+
+.co-scene {
+  justify-content: center;
+}
+
+/* 章节内遮罩揭示（keyframes 版，挂载即播放） */
+.co-wipe {
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+  animation: co-wipe 900ms var(--ease-quart) var(--d, 0ms) forwards;
+}
+@keyframes co-wipe {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.co-lede {
+  font-family: var(--font-display-cn);
+  font-weight: 500;
+  font-size: 44px;
+  color: var(--text-mute);
+  letter-spacing: 0.04em;
+  animation: rise-in var(--dur-base) var(--ease-quart) both;
+}
+
+.co-note {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-faint);
+  text-align: right;
+  margin-top: 8px;
+  opacity: 0;
+  animation: rise-in var(--dur-base) var(--ease-quart) 3200ms both;
+}
+
+/* ───────── step 0：五年曲线 + 提问 ───────── */
+
+.co-s0 {
+  display: grid;
+  grid-template-columns: 640px 1fr;
+  align-items: center;
+  gap: 40px;
+  height: 100%;
+}
+
+.co-s0-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 28px;
+  animation: rise-in var(--dur-slow) var(--ease-quart) 200ms both;
+}
+.co-s0-pre {
+  font-size: 96px;
+  color: var(--text);
+}
+.co-s0-num {
+  font-size: 300px;
+  line-height: 0.8;
+  color: var(--accent);
+  margin: 0 8px;
+}
+.co-s0-sub {
+  font-size: 96px;
+  color: var(--text);
+  margin-top: 8px;
+}
+.co-s0-ask {
+  margin-top: 72px;
+  display: inline-block;
+  font-size: 64px;
+  color: var(--text);
+}
+.co-s0-ask-rule {
+  margin-top: 18px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: co-grow 1200ms var(--ease-quart) 4400ms forwards;
+}
+@keyframes co-grow {
+  to { transform: scaleX(1); }
+}
+
+.co-s0-chart {
+  justify-self: end;
+}
+
+.co-curve-base {
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+.co-curve-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: co-draw 3000ms var(--ease-soft) 300ms forwards;
+}
+.co-curve-pt {
+  opacity: 0;
+  animation: scale-in 500ms var(--ease-overshoot) both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.co-curve-pt circle {
+  fill: var(--surface-2);
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+.co-curve-plus {
+  font-family: var(--font-display-en);
+  font-size: 44px;
+  font-weight: 700;
+  fill: var(--accent);
+}
+.co-curve-year {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  fill: var(--text-mute);
+}
+
+@keyframes co-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ───────── 通用左右分栏 ───────── */
+
+.co-split {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 88px;
+  height: 100%;
+}
+.co-split-text {
+  min-width: 0;
+}
+.co-split-rule {
+  margin: 48px 0 40px;
+  width: 560px;
+}
+
+/* ───────── step 1：出处 + 一万个点 ───────── */
+
+.co-book {
+  font-size: 100px;
+  line-height: 1.1;
+  color: var(--text);
+  margin: 20px 0 0;
+}
+.co-author {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  color: var(--text-2);
+  margin-top: 20px;
+}
+.co-chapter {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  color: var(--text-mute);
+  margin-top: 16px;
+  animation: rise-in var(--dur-base) var(--ease-quart) 1000ms both;
+}
+.co-count {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: rise-in var(--dur-slow) var(--ease-quart) 2600ms both;
+}
+.co-count-num {
+  font-size: 150px;
+  color: var(--accent);
+}
+.co-count-unit {
+  font-size: 44px;
+  color: var(--text);
+}
+
+/* ───────── 点阵 ───────── */
+
+.co-field-wrap {
+  position: relative;
+}
+.co-field svg {
+  display: block;
+}
+.co-dots {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 4.6;
+  stroke-linecap: round;
+}
+
+/* fill：一行行铺满 */
+.co-field--fill svg {
+  clip-path: inset(0 0 100% 0);
+  animation: co-fill 3200ms var(--ease-soft) 600ms forwards;
+}
+@keyframes co-fill {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* gray：全部褪成同一种灰 */
+.co-field--gray .co-dots {
+  animation: co-to-gray 1400ms var(--ease-soft) 300ms both;
+}
+@keyframes co-to-gray {
+  from { stroke: var(--text-2); }
+  to   { stroke: var(--text-faint); }
+}
+
+/* ink：墨色静止（给引语做背景） */
+.co-field--ink .co-dots {
+  stroke: var(--text-mute);
+}
+
+/* ───────── step 2：本事 = 0 + 抛硬币 ───────── */
+
+.co-zero {
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+  margin-top: 24px;
+}
+.co-zero-label {
+  font-size: 120px;
+  color: var(--text);
+  animation: rise-in var(--dur-slow) var(--ease-quart) 200ms both;
+}
+.co-zero-eq {
+  font-size: 100px;
+  color: var(--text-mute);
+  animation: rise-in var(--dur-slow) var(--ease-quart) 600ms both;
+}
+.co-zero-num {
+  font-size: 260px;
+  color: var(--accent);
+  animation: scale-in var(--dur-slow) var(--ease-overshoot) 1000ms both;
+}
+.co-yearly {
+  font-size: 60px;
+  color: var(--text);
+}
+
+.co-coin-slot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* ───────── 硬币 ───────── */
+
+.co-coin {
+  perspective: 1200px;
+}
+.co-coin-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.co-coin-inner.is-flip {
+  animation: co-flip 2000ms var(--ease-soft) 1500ms both;
+}
+.co-coin-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--surface-2);
+  border: 10px double var(--text);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--text) 14%, transparent);
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 0.42em;
+  color: var(--text);
+}
+.co-coin {
+  font-size: 240px;
+}
+.co-coin-face--back {
+  transform: rotateY(180deg);
+  color: var(--text-mute);
+}
+
+/* 透明度放在外层 .co-coin 上：preserve-3d 元素自身带 opacity 会被压平，背面文字会镜像露出 */
+.co-coin.is-tossed {
+  animation: co-coin-in 500ms var(--ease-quart) 1300ms both;
+}
+@keyframes co-coin-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes co-flip {
+  0%   { transform: translateY(80px) rotateY(0deg); }
+  12%  { transform: translateY(0) rotateY(0deg); }
+  55%  { transform: translateY(-170px) rotateY(900deg); }
+  100% { transform: translateY(0) rotateY(1800deg); }
+}
+
+/* ───────── step 3：赚赔两面 + 出局规则 ───────── */
+
+.co-s3 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 88px;
+  height: 100%;
+}
+.co-s3-faces {
+  display: flex;
+  align-items: center;
+  gap: 120px;
+}
+.co-s3-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.co-s3-face .co-coin {
+  font-size: 220px;
+}
+.co-s3-face--win {
+  animation: rise-in var(--dur-slow) var(--ease-quart) 100ms both;
+}
+.co-s3-face--lose {
+  animation: rise-in var(--dur-slow) var(--ease-quart) 1300ms both;
+}
+.co-s3-back .co-coin-inner {
+  transform: rotateY(180deg);
+}
+.co-s3-label {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  color: var(--text-mute);
+}
+.co-s3-money {
+  font-size: 104px;
+  line-height: 1;
+}
+.co-s3-money--win  { color: var(--accent); }
+.co-s3-money--lose { color: var(--text); }
+.co-s3-or {
+  font-size: 56px;
+  color: var(--text-faint);
+  animation: rise-in var(--dur-base) var(--ease-quart) 900ms both;
+}
+
+.co-s3-rule {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  animation: rise-in var(--dur-slow) var(--ease-quart) 3600ms both;
+}
+.co-s3-rule-title {
+  font-size: 52px;
+  color: var(--text);
+}
+.co-years {
+  position: relative;
+  display: flex;
+  gap: 16px;
+}
+.co-year {
+  width: 132px;
+  height: 120px;
+  border: var(--bw-2) solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.co-year-n {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  color: var(--text-mute);
+}
+.co-year-v {
+  font-family: var(--font-display-cn);
+  font-weight: 900;
+  font-size: 44px;
+  color: var(--text);
+  min-height: 1.1em;
+}
+.co-year.is-loss {
+  border-color: var(--text);
+  background: var(--surface-3);
+}
+.co-year.is-void {
+  border-style: dashed;
+  animation: co-void 900ms var(--ease-soft) 5400ms both;
+}
+@keyframes co-void {
+  from { opacity: 1; }
+  to   { opacity: 0.4; }
+}
+.co-out {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.co-out-note {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  color: var(--text-mute);
+  animation: rise-in var(--dur-base) var(--ease-quart) 5600ms both;
+}
+.co-stamp {
+  font-size: 76px;
+  color: var(--accent);
+  border: 6px solid var(--accent);
+  padding: 4px 28px;
+  background: var(--surface);
+  rotate: -8deg;
+  animation: co-stamp 600ms var(--ease-overshoot) 4800ms both;
+}
+@keyframes co-stamp {
+  0%   { opacity: 0; transform: scale(1.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ───────── step 4：索罗斯的话 ───────── */
+
+.co-quote-col {
+  position: relative;
+  padding-left: 12px;
+}
+.co-qmark {
+  font-size: 260px;
+  line-height: 0.6;
+  height: 120px;
+  color: var(--accent);
+  animation: rise-in var(--dur-base) var(--ease-quart) both;
+}
+.co-quote {
+  margin: 0;
+  font-size: 104px;
+  line-height: 1.25;
+  color: var(--text);
+}
+.co-quote-em {
+  color: var(--accent);
+}
+.co-quote-by {
+  margin-top: 40px;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  color: var(--text-mute);
+  animation: rise-in var(--dur-base) var(--ease-quart) 1800ms both;
+}
+
+.co-field-cap {
+  margin-top: 32px;
+  font-family: var(--font-display-cn);
+  font-weight: 700;
+  font-size: 44px;
+  color: var(--text-2);
+  animation: rise-in var(--dur-slow) var(--ease-quart) 3200ms both;
+}
+.co-quote-note {
+  margin-top: 14px;
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  color: var(--text-faint);
+  animation: rise-in var(--dur-base) var(--ease-quart) 2400ms both;
+}
+.co-count-how {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  color: var(--text-mute);
+}
